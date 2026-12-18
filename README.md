@@ -164,7 +164,8 @@ autorizaciones/
   cli.py             interfaz de consola
   escritorio/        aplicación de escritorio (PySide6): ventana e itinerario
 empaquetado/         especificación de PyInstaller y lanzador
-logos/               rcce.svg (original), rcce.png e icono.png (generados), logo-mnj.png
+logos/               rcce.svg (original), rcce.png (generado), logo-mnj.png,
+                     icono.svg (icono de la aplicación) e icono.png/.ico/.icns (generados)
 encuentros/          ficheros TOML de cada encuentro
 tests/
 ```
@@ -183,6 +184,16 @@ El `.docx` necesita el logo en PNG. Si cambia `rcce.svg`:
 sed 's/viewBox="0 0 605.63 144.66"/viewBox="-10 -10 640 165"/' logos/rcce.svg > /tmp/rcce.svg
 rsvg-convert -w 2400 /tmp/rcce.svg -o /tmp/rcce.png
 python3 -c "from PIL import Image; im=Image.open('/tmp/rcce.png'); im.crop(im.getchannel('A').getbbox()).save('logos/rcce.png')"
+```
+
+### Icono de la aplicación
+
+`logos/icono.svg` es la paloma de la RCCE (copiada sin alterar de `rcce.svg`) sobre un
+formulario. De él salen `icono.png` (ventana y paquete de Linux), `icono.ico` (ejecutable
+de Windows) e `icono.icns` (aplicación de macOS). Si cambia el SVG:
+
+```bash
+.venv/bin/python empaquetado/icono.py
 ```
 
 ## Tests

@@ -36,6 +36,8 @@ contents:
     dst: /usr/share/applications/es.rccejovenes.autorizaciones.desktop
   - src: ./logos/icono.png
     dst: /usr/share/icons/hicolor/512x512/apps/es.rccejovenes.autorizaciones.png
+  - src: ./logos/icono.svg
+    dst: /usr/share/icons/hicolor/scalable/apps/es.rccejovenes.autorizaciones.svg
   - src: ./LICENSE
     dst: /usr/share/doc/autorizaciones/copyright
     packager: deb

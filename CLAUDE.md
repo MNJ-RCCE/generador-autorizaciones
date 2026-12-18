@@ -74,6 +74,8 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (tam
   empaquetado, prueba el ejecutable con `dist/…/autorizaciones generar
   encuentros/ejemplo-peregrinacion.toml -s /tmp/x` (el flujo de CI hace lo mismo en los
   tres sistemas): simular `sys.frozen` en desarrollo no detecta estos fallos.
+- **Icono**: la fuente es `logos/icono.svg`; `.png`, `.ico` e `.icns` se generan con
+  `empaquetado/icono.py` (no los edites a mano).
 - Rutas de logos en los TOML: relativas a `RAIZ_RECURSOS` (`logos/logo-mnj.png`) para que
   el mismo fichero sirva en desarrollo y en el ejecutable.
 

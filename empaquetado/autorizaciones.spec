@@ -68,7 +68,9 @@ def depurar_linux(binarios, datos):
 
 logos = raiz / "logos"
 datos = [(str(logos / f), "logos") for f in ("rcce.png", "logo-mnj.png", "icono.png")]
-icono = str(logos / "icono.png")   # PyInstaller lo convierte a .ico / .icns (requiere Pillow)
+# Icono incrustado en el ejecutable, en el formato nativo de cada sistema (se generan
+# desde logos/icono.svg con empaquetado/icono.py).
+icono = str(logos / ("icono.icns" if sys.platform == "darwin" else "icono.ico"))
 
 a = Analysis(
     [str(raiz / "empaquetado" / "lanzador.py")],
