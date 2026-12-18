@@ -37,17 +37,44 @@ Requiere Python 3.11 o posterior. La consola solo necesita `python-docx`.
 - En el ejecutable empaquetado, los encuentros y los documentos se guardan por defecto en
   `Documentos/Autorizaciones/`.
 
-### Ejecutables para Windows y macOS
+### Ejecutables para Windows, macOS y Linux
 
 ```bash
 .venv/bin/pyinstaller --noconfirm empaquetado/autorizaciones.spec
 ```
 
-Genera `dist/Autorizaciones.exe` en Windows (un único fichero, sin instalar nada) o
-`dist/Autorizaciones.app` en macOS. Cada sistema debe compilarse en sí mismo; si el
-proyecto está en GitHub, el flujo [`compilar.yml`](.github/workflows/compilar.yml)
-compila ambos (pestaña *Actions → Compilar ejecutables → Run workflow*, o al subir una
-etiqueta `vX.Y.Z`) y los deja como *artifacts* descargables.
+Genera `dist/Autorizaciones.exe` en Windows (un único fichero, sin instalar nada),
+`dist/Autorizaciones.app` en macOS o la carpeta `dist/autorizaciones/` en Linux. Cada
+sistema debe compilarse en sí mismo; el flujo
+[`compilar.yml`](.github/workflows/compilar.yml) compila los tres en GitHub (pestaña
+*Actions → Compilar ejecutables → Run workflow*, o al subir una etiqueta `vX.Y.Z`) y los
+deja como *artifacts* descargables: `Autorizaciones-Windows`, `Autorizaciones-macOS` y
+`Autorizaciones-Linux`.
+
+#### Paquetes de Linux
+
+`Autorizaciones-Linux` trae un paquete por familia. Se instala en `/opt/autorizaciones`,
+con el lanzador en el menú de aplicaciones y el comando `autorizaciones`:
+
+| Distribución             | Instalación                                                     |
+| ------------------------ | --------------------------------------------------------------- |
+| Debian, Ubuntu, Mint…    | `sudo apt install ./autorizaciones_0.1.0-1_amd64.deb`           |
+| Fedora, RHEL, Rocky…     | `sudo dnf install ./autorizaciones-0.1.0-1.x86_64.rpm`          |
+| Arch, Manjaro, EndeavourOS | `sudo pacman -U autorizaciones-0.1.0-1-x86_64.pkg.tar.zst`    |
+
+El mismo comando también genera sin abrir la ventana, como la versión de consola:
+`autorizaciones generar mi-encuentro.toml` (los documentos van a `./salida/`).
+
+Se compilan en Ubuntu 22.04 y funcionan en esa versión y posteriores (Debian 12+,
+Fedora, RHEL 10, Arch…), solo en x86_64. Para crearlos en local hace falta
+[nfpm](https://nfpm.goreleaser.com/):
+
+```bash
+.venv/bin/pyinstaller --noconfirm empaquetado/autorizaciones.spec
+for f in deb rpm archlinux; do
+  VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p $f -t dist/paquetes/
+done
+```
 
 Los ejecutables no están firmados: la primera vez Windows SmartScreen pide «Más
 información → Ejecutar de todas formas». En macOS, tras el primer intento de abrirla, hay

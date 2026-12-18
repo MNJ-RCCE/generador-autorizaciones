@@ -1,0 +1,82 @@
+# Paquetes de Linux a partir de la compilación de PyInstaller (dist/autorizaciones/).
+# Se ejecuta desde la raíz del proyecto:
+#
+#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p deb       -t dist/
+#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p rpm       -t dist/
+#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p archlinux -t dist/
+#
+# Compílese en la distribución más antigua que se quiera soportar (Ubuntu 22.04):
+# el paquete funciona en esa y en las posteriores (Debian 12+, Fedora, Arch…).
+
+name: autorizaciones
+arch: amd64
+platform: linux
+version: ${VERSION}
+release: 1
+section: misc
+priority: optional
+maintainer: "Ministerio Nacional de Jóvenes – RCCE"
+vendor: Renovación Carismática Católica en España
+homepage: https://github.com/MNJ-RCCE/generador-autorizaciones
+license: GPL-3.0-or-later
+description: |-
+  Generador de autorizaciones de los encuentros de la RCCE.
+  Crea en .docx la autorización paterna, la de pernocta de monitores y la ficha
+  médica de cada encuentro, según la hoja de estilo oficial de la Renovación
+  Carismática Católica en España.
+
+contents:
+  - src: ./dist/autorizaciones/
+    dst: /opt/autorizaciones
+    type: tree
+  - src: /opt/autorizaciones/autorizaciones
+    dst: /usr/bin/autorizaciones
+    type: symlink
+  - src: ./empaquetado/linux/es.rccejovenes.autorizaciones.desktop
+    dst: /usr/share/applications/es.rccejovenes.autorizaciones.desktop
+  - src: ./logos/icono.png
+    dst: /usr/share/icons/hicolor/512x512/apps/es.rccejovenes.autorizaciones.png
+  - src: ./LICENSE
+    dst: /usr/share/doc/autorizaciones/copyright
+    packager: deb
+  - src: ./LICENSE
+    dst: /usr/share/licenses/autorizaciones/LICENSE
+    packager: rpm
+    type: license
+  - src: ./LICENSE
+    dst: /usr/share/licenses/autorizaciones/LICENSE
+    packager: archlinux
+
+# Bibliotecas que el paquete no lleva y debe aportar el sistema (las demás van dentro).
+overrides:
+  deb:
+    depends:
+      - libc6
+      - libstdc++6
+      - libgcc-s1
+      - libegl1
+      - libgl1
+      - libdrm2
+      - libwayland-client0
+      - libwayland-cursor0
+      - libwayland-egl1
+      - libxcb1
+  rpm:
+    depends:
+      - libstdc++
+      - libgcc
+      - libEGL.so.1()(64bit)
+      - libGL.so.1()(64bit)
+      - libdrm.so.2()(64bit)
+      - libwayland-client.so.0()(64bit)
+      - libwayland-cursor.so.0()(64bit)
+      - libwayland-egl.so.1()(64bit)
+      - libxcb.so.1()(64bit)
+  archlinux:
+    depends:
+      - glibc
+      - gcc-libs
+      - libglvnd
+      - libdrm
+      - wayland
+      - libxcb

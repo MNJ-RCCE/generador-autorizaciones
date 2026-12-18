@@ -20,6 +20,7 @@ from .fechas import fecha_corta, fecha_larga, leer_fecha
 from .modelo import (
     LEYENDA_POR_DEFECTO,
     LOGO_SECUNDARIO_POR_DEFECTO,
+    EMPAQUETADO,
     RAIZ_PROYECTO,
     RAIZ_RECURSOS,
     Encuentro,
@@ -31,8 +32,10 @@ from .modelo import (
     guardar,
 )
 
-DIR_ENCUENTROS = RAIZ_PROYECTO / "encuentros"
-DIR_SALIDA = RAIZ_PROYECTO / "salida"
+# En el ejecutable empaquetado la carpeta del programa no es escribible: se usa la actual.
+_BASE = Path.cwd() if EMPAQUETADO else RAIZ_PROYECTO
+DIR_ENCUENTROS = _BASE / "encuentros"
+DIR_SALIDA = _BASE / "salida"
 
 T = TypeVar("T")
 

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Autorizaciones
+GenericName=Generador de autorizaciones
+Comment=Autorización paterna, pernocta de monitores y ficha médica de los encuentros (RCCE)
+Exec=autorizaciones %f
+Icon=es.rccejovenes.autorizaciones
+Terminal=false
+Categories=Office;
+Keywords=RCCE;MNJ;autorización;ficha médica;encuentro;
+StartupWMClass=autorizaciones

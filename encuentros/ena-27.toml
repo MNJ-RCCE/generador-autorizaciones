@@ -1,0 +1,22 @@
+# Datos del encuentro para generar las autorizaciones.
+
+[encuentro]
+nombre = "Encuentro Nacional de Adolescentes"
+siglas = "ENA'27"
+articulo = "el"  # «el» o «la»
+fecha_inicio = 2027-02-05
+fecha_fin = 2027-02-07
+correo = "inscripcionescna@rccejovenes.es"
+
+[lugar]
+nombre = "Casa de los Josefinos de congregación San José (Josefinos de Murialdo)"
+direccion = "Cjón. los Infantes, 0, 19250"
+localidad = "Sigüenza"
+provincia = "Guadalajara"
+
+[organizador]
+leyenda = "Ministerio Nacional de Jóvenes"
+logo = "logos/logo-mnj.png"  # vacío = sin logo secundario
+
+[ficha_medica]
+pregunta_natacion = false

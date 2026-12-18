@@ -61,6 +61,19 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (tam
 - **Ejecutable**: los recursos se resuelven con `RAIZ_RECURSOS` (`sys._MEIPASS` en
   PyInstaller), no con `RAIZ_PROYECTO`. Si añades ficheros de datos, inclúyelos en
   `datas` del `.spec`.
+- **Paquetes de Linux** (`empaquetado/linux/nfpm.yaml`, trabajo `linux` del flujo): se
+  compilan en Ubuntu 22.04 (la glibc más antigua soportada) con las bibliotecas xcb
+  instaladas, para que PyInstaller las meta en el paquete. `depurar_linux()` en el `.spec`
+  quita QML/Quick/PDF/teclado virtual y el tema GTK y conserva solo las bibliotecas que
+  siguen pidiendo (NEEDED) los binarios restantes; `libstdc++` y `libgcc_s` se dejan
+  fuera a propósito (Mesa exige las del sistema). Si añades bibliotecas o plugins,
+  revisa las dependencias de `nfpm.yaml` con lo que pidan y no vaya en el paquete.
+- **python-docx en el ejecutable**: abre sus plantillas con rutas `docx/parts/../templates`
+  y en Linux/macOS cada carpeta debe existir en disco; por eso el `.spec` lo recoge con
+  `module_collection_mode={"docx": "py"}`. No lo quites. Ante cualquier cambio de
+  empaquetado, prueba el ejecutable con `dist/…/autorizaciones generar
+  encuentros/ejemplo-peregrinacion.toml -s /tmp/x` (el flujo de CI hace lo mismo en los
+  tres sistemas): simular `sys.frozen` en desarrollo no detecta estos fallos.
 - Rutas de logos en los TOML: relativas a `RAIZ_RECURSOS` (`logos/logo-mnj.png`) para que
   el mismo fichero sirva en desarrollo y en el ejecutable.
 
@@ -69,5 +82,5 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (tam
 - Los textos legales salen de los modelos originales de la RCCE (carpeta `Ejemplos/`, solo
   en local: no se versiona); no los reescribas salvo para corregir erratas.
 - Tests en `tests/`: lógica en `test_autorizaciones.py`, GUI en `test_escritorio.py`.
-- Los ejecutables de Windows y macOS se compilan en GitHub Actions
+- Los ejecutables de Windows, macOS y Linux se compilan en GitHub Actions
   (`.github/workflows/compilar.yml`). No se firman (decisión: sin coste).
