@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "autorizaciones"
-version = "0.1.0"
+version = "1.0.0"
 description = "Genera las autorizaciones y la ficha médica de los encuentros (RCCE) en .docx"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"

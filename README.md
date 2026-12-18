@@ -60,9 +60,9 @@ con el lanzador en el menú de aplicaciones y el comando `autorizaciones`:
 
 | Distribución             | Instalación                                                     |
 | ------------------------ | --------------------------------------------------------------- |
-| Debian, Ubuntu, Mint…    | `sudo apt install ./autorizaciones_0.1.0-1_amd64.deb`           |
-| Fedora, RHEL, Rocky…     | `sudo dnf install ./autorizaciones-0.1.0-1.x86_64.rpm`          |
-| Arch, Manjaro, EndeavourOS | `sudo pacman -U autorizaciones-0.1.0-1-x86_64.pkg.tar.zst`    |
+| Debian, Ubuntu, Mint…    | `sudo apt install ./autorizaciones_1.0.0-1_amd64.deb`           |
+| Fedora, RHEL, Rocky…     | `sudo dnf install ./autorizaciones-1.0.0-1.x86_64.rpm`          |
+| Arch, Manjaro, EndeavourOS | `sudo pacman -U autorizaciones-1.0.0-1-x86_64.pkg.tar.zst`    |
 
 El mismo comando también genera sin abrir la ventana, como la versión de consola:
 `autorizaciones generar mi-encuentro.rcap` (los documentos van a `./salida/`).
@@ -74,7 +74,7 @@ Fedora, RHEL 10, Arch…), solo en x86_64. Para crearlos en local hace falta
 ```bash
 .venv/bin/pyinstaller --noconfirm empaquetado/autorizaciones.spec
 for f in deb rpm archlinux; do
-  VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p $f -t dist/paquetes/
+  VERSION=1.0.0 nfpm package -f empaquetado/linux/nfpm.yaml -p $f -t dist/paquetes/
 done
 ```
 

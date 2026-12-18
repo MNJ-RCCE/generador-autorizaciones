@@ -1,9 +1,9 @@
 # Paquetes de Linux a partir de la compilación de PyInstaller (dist/autorizaciones/).
 # Se ejecuta desde la raíz del proyecto:
 #
-#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p deb       -t dist/
-#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p rpm       -t dist/
-#   VERSION=0.1.0 nfpm package -f empaquetado/linux/nfpm.yaml -p archlinux -t dist/
+#   VERSION=1.0.0 nfpm package -f empaquetado/linux/nfpm.yaml -p deb       -t dist/
+#   VERSION=1.0.0 nfpm package -f empaquetado/linux/nfpm.yaml -p rpm       -t dist/
+#   VERSION=1.0.0 nfpm package -f empaquetado/linux/nfpm.yaml -p archlinux -t dist/
 #
 # Compílese en la distribución más antigua que se quiera soportar (Ubuntu 22.04):
 # el paquete funciona en esa y en las posteriores (Debian 12+, Fedora, Arch…).

@@ -84,11 +84,12 @@ Si el encuentro no tiene noches (es de un solo día), se usa `[lugar]`.
 
 | Campo     | Tipo                    | Por defecto | Descripción |
 | --------- | ----------------------- | ----------- | ----------- |
-| `leyenda` | texto o lista de textos | `"Ministerio Nacional de Jóvenes"` | Texto en azul bajo el logo de la RCCE. Los grupos de oración añaden una segunda línea con la diócesis: `["Grupo de oración X", "Diócesis de Burgos"]`. |
-| `logo`    | texto                   | `"logos/logo-mnj.png"` | Distintivo secundario. Valores admitidos desde la web: `"logos/logo-mnj.png"` (MNJ), `"logos/logo-mnn.png"` (Ministerio Nacional de Niños) o `""` (sin logo). |
+| `leyenda` | texto o lista de textos | `"Ministerio Nacional de Jóvenes"` | Texto en azul bajo el logo de la RCCE. Desde la web: siempre `"Ministerio Nacional de Jóvenes"`. |
+| `logo`    | texto                   | `"logos/logo-mnj.png"` | Distintivo secundario. Desde la web: siempre `"logos/logo-mnj.png"` (logo del MNJ). |
 
-> La web no debe poner otras rutas de logo: se interpretan en el ordenador de quien abre
-> el fichero. Si un grupo necesita su propio logo, lo elegirá en la aplicación.
+> Los encuentros de rccejovenes.es son todos del MNJ, así que la web puede escribir
+> siempre la leyenda y el logo del MNJ. No debe poner otras rutas de logo: se
+> interpretan en el ordenador de quien abre el fichero.
 
 #### `[ficha_medica]` (opcional)
 
@@ -209,16 +210,11 @@ function generarRcap(encuentro) {
     lineas.push("[lugar]", ...lugar(encuentro.lugar ?? {}), "");
   }
 
-  // Ministerio organizador: leyenda bajo el logo de la RCCE y distintivo secundario.
-  const ministerios = {
-    MNJ: ["Ministerio Nacional de Jóvenes", "logos/logo-mnj.png"],
-    MNN: ["Ministerio Nacional de Niños", "logos/logo-mnn.png"],
-  };
-  const [leyenda, logo] = ministerios[encuentro.ministerio] ?? ministerios.MNJ;
+  // Organizador: siempre el MNJ (leyenda bajo el logo de la RCCE y distintivo).
   lineas.push(
     "[organizador]",
-    `leyenda = ${t(encuentro.leyenda ?? leyenda)}`,
-    `logo = ${t(logo)}`,
+    `leyenda = ${t("Ministerio Nacional de Jóvenes")}`,
+    `logo = ${t("logos/logo-mnj.png")}`,
     "",
     "[ficha_medica]",
     `pregunta_natacion = ${encuentro.preguntaNatacion === false ? "false" : "true"}`,
@@ -323,7 +319,7 @@ botón de descarga:
 
 - [ ] Botón «Descargar datos para las autorizaciones (.rcap)» en cada encuentro (§ 2).
 - [ ] Campos que la ficha del encuentro aún no tenga: artículo (el/la), correo de contacto,
-      alojamiento o etapas, ministerio organizador (MNJ/MNN) y la pregunta de natación.
+      alojamiento o etapas y la pregunta de natación.
 - [ ] Página de descarga con detección del sistema y lista completa (§ 3).
 
 **Repositorio de la aplicación**
