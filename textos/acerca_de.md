@@ -2,7 +2,6 @@
 
 Genera la autorización paterna, la de pernocta de monitores y la ficha médica de los
 encuentros. Necesarios para cualquier encuentro donde haya menores. Sigue la hoja de
-
 estilo oficial de la Renovación Carismática Católica en España.
 
 
