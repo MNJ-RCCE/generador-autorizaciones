@@ -7,21 +7,25 @@ import re
 from datetime import date
 from pathlib import Path
 
-from PySide6.QtCore import QDate, QSettings, QStandardPaths, Qt, QUrl
+from PySide6.QtCore import QDate, QEvent, QObject, QSettings, QStandardPaths, Qt, QUrl
 from PySide6.QtGui import QAction, QCloseEvent, QDesktopServices, QKeySequence, QPixmap
 from PySide6.QtWidgets import (
     QButtonGroup, QCheckBox, QComboBox, QDateEdit, QFileDialog, QFormLayout, QFrame,
     QGroupBox, QHBoxLayout, QLabel, QLineEdit, QMainWindow, QMessageBox, QPushButton,
-    QRadioButton, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
+    QApplication, QRadioButton, QScrollArea, QSizePolicy, QStackedWidget, QVBoxLayout, QWidget,
 )
 
 from .. import __version__
 from ..documentos import DOCUMENTOS, generar
 from ..modelo import (
-    EMPAQUETADO, LEYENDA_POR_DEFECTO, LOGO_RCCE, LOGO_SECUNDARIO_POR_DEFECTO, RAIZ_PROYECTO,
-    Encuentro, ErrorDatos, Lugar, Organizador, cargar, guardar,
+    EMPAQUETADO, EXTENSION, EXTENSIONES_ADMITIDAS, LEYENDA_POR_DEFECTO, LOGO_RCCE,
+    LOGO_SECUNDARIO_POR_DEFECTO, RAIZ_PROYECTO, RAIZ_RECURSOS, Encuentro, ErrorDatos, Lugar, Organizador, cargar, guardar,
 )
 from .itinerario import TablaItinerario
+
+DIR_TEXTOS = RAIZ_RECURSOS / "textos"
+FILTRO_ENCUENTROS = (f"Encuentros (*{EXTENSION});;"
+                     "Encuentros de versiones anteriores (*.toml)")
 
 AZUL = "#519AC8"
 ROJO = "#F53849"
@@ -58,6 +62,24 @@ def _limpiar_nombre(texto: str) -> str:
     return re.sub(r'[<>:"/\\|?*]', "-", texto).strip() or "encuentro"
 
 
+def _texto(nombre: str) -> str:
+    """Texto en Markdown de la carpeta «textos» ({version} se sustituye)."""
+    try:
+        texto = (DIR_TEXTOS / nombre).read_text(encoding="utf-8")
+    except OSError:
+        return f"**Autorizaciones** {__version__}"
+    return texto.replace("{version}", __version__)
+
+
+def _fichero_soltado(evento) -> Path | None:
+    """El encuentro que se arrastra sobre la ventana, si es un único fichero admitido."""
+    urls = evento.mimeData().urls() if evento.mimeData().hasUrls() else []
+    if len(urls) != 1 or not urls[0].isLocalFile():
+        return None
+    ruta = Path(urls[0].toLocalFile())
+    return ruta if ruta.suffix.lower() in EXTENSIONES_ADMITIDAS else None
+
+
 def _qdate(d: date) -> QDate:
     return QDate(d.year, d.month, d.day)
 
@@ -75,6 +97,11 @@ class VentanaPrincipal(QMainWindow):
         self.resize(1180, 820)
         self._crear_menu()
         self._crear_interfaz()
+
+        # Arrastrar un encuentro a cualquier parte de la ventana lo abre. Se intercepta
+        # en la aplicación porque los campos de texto aceptarían la ruta como texto.
+        self.setAcceptDrops(True)
+        QApplication.instance().installEventFilter(self)
 
         if ruta is not None:
             self.abrir_fichero(ruta)
@@ -102,6 +129,10 @@ class VentanaPrincipal(QMainWindow):
         archivo.addAction(salir)
 
         ayuda = self.menuBar().addMenu("A&yuda")
+        rapida = QAction("Ayuda &rápida", self)
+        rapida.setShortcut(QKeySequence.StandardKey.HelpContents)
+        rapida.triggered.connect(self._ayuda)
+        ayuda.addAction(rapida)
         acerca = QAction("&Acerca de…", self)
         acerca.triggered.connect(self._acerca_de)
         ayuda.addAction(acerca)
@@ -479,7 +510,7 @@ class VentanaPrincipal(QMainWindow):
             return
         carpeta = self.ajustes.value("carpeta_encuentros", str(_dir_datos() / "encuentros"))
         ruta, _ = QFileDialog.getOpenFileName(self, "Abrir encuentro", str(carpeta),
-                                              "Encuentros (*.toml)")
+                                              FILTRO_ENCUENTROS)
         if ruta:
             self.abrir_fichero(Path(ruta))
 
@@ -504,13 +535,13 @@ class VentanaPrincipal(QMainWindow):
         carpeta.mkdir(parents=True, exist_ok=True)
         sugerido = re.sub(r"[^\w]+", "-", e.nombre_corto.lower()).strip("-") or "encuentro"
         ruta, _ = QFileDialog.getSaveFileName(self, "Guardar encuentro",
-                                              str(carpeta / f"{sugerido}.toml"),
-                                              "Encuentros (*.toml)")
+                                              str(carpeta / f"{sugerido}{EXTENSION}"),
+                                              f"Encuentros (*{EXTENSION})")
         if not ruta:
             return False
         ruta = Path(ruta)
-        if ruta.suffix.lower() != ".toml":
-            ruta = ruta.with_suffix(".toml")
+        if ruta.suffix.lower() != EXTENSION:
+            ruta = ruta.with_suffix(EXTENSION)
         self.ajustes.setValue("carpeta_encuentros", str(ruta.parent))
         return self._guardar_en(ruta)
 
@@ -580,13 +611,36 @@ class VentanaPrincipal(QMainWindow):
             return self.guardar()
         return respuesta == QMessageBox.StandardButton.Discard
 
+    def _mostrar_texto(self, titulo: str, fichero: str) -> None:
+        caja = QMessageBox(self)
+        caja.setWindowTitle(titulo)
+        caja.setIconPixmap(self.windowIcon().pixmap(64, 64))
+        caja.setTextFormat(Qt.TextFormat.MarkdownText)
+        caja.setText(_texto(fichero))
+        caja.exec()
+
+    def _ayuda(self) -> None:
+        self._mostrar_texto("Ayuda rápida", "ayuda.md")
+
     def _acerca_de(self) -> None:
-        QMessageBox.about(
-            self, "Acerca de Autorizaciones",
-            f"<b>Autorizaciones</b> {__version__}<br><br>"
-            "Genera la autorización paterna, la de pernocta de monitores y la ficha médica "
-            "de los encuentros, según la hoja de estilo oficial de la Renovación "
-            "Carismática Católica en España.<br><br>Ministerio Nacional de Jóvenes")
+        self._mostrar_texto("Acerca de Autorizaciones", "acerca_de.md")
+
+    # ===== Arrastrar y soltar ====================================================
+
+    def eventFilter(self, objeto: QObject, evento: QEvent) -> bool:
+        tipo = evento.type()
+        if (tipo in (QEvent.Type.DragEnter, QEvent.Type.DragMove, QEvent.Type.Drop)
+                and isinstance(objeto, QWidget) and objeto.window() is self
+                and _fichero_soltado(evento) is not None):
+            evento.acceptProposedAction()
+            if tipo == QEvent.Type.Drop:
+                self.soltar_fichero(_fichero_soltado(evento))
+            return True
+        return super().eventFilter(objeto, evento)
+
+    def soltar_fichero(self, ruta: Path) -> None:
+        if self._confirmar_descartar():
+            self.abrir_fichero(ruta)
 
     def closeEvent(self, evento: QCloseEvent) -> None:
         if self._confirmar_descartar():

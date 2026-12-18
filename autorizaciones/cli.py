@@ -1,7 +1,7 @@
 """Interfaz de consola.
 
     autorizaciones nuevo                      asistente: pregunta los datos, guarda y genera
-    autorizaciones generar FICHERO.toml       genera los documentos de un encuentro guardado
+    autorizaciones generar FICHERO.rcap       genera los documentos de un encuentro guardado
     autorizaciones documentos                 lista los documentos disponibles
 """
 
@@ -21,6 +21,7 @@ from .modelo import (
     LEYENDA_POR_DEFECTO,
     LOGO_SECUNDARIO_POR_DEFECTO,
     EMPAQUETADO,
+    EXTENSION,
     RAIZ_PROYECTO,
     RAIZ_RECURSOS,
     Encuentro,
@@ -162,7 +163,7 @@ def asistente() -> Encuentro:
 def _nombre_fichero(encuentro: Encuentro) -> str:
     base = encuentro.nombre_corto.lower()
     base = re.sub(r"[^\w]+", "-", base).strip("-")
-    return f"{base or 'encuentro'}.toml"
+    return f"{base or 'encuentro'}{EXTENSION}"
 
 
 # --- Comandos -------------------------------------------------------------------
@@ -250,12 +251,12 @@ def construir_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("nuevo", parents=[opciones_salida],
                        help="asistente para introducir los datos de un encuentro")
-    p.add_argument("-g", "--guardar", help="fichero .toml donde guardar los datos")
+    p.add_argument("-g", "--guardar", help="fichero .rcap donde guardar los datos")
     p.set_defaults(func=cmd_nuevo)
 
     p = sub.add_parser("generar", parents=[opciones_salida],
-                       help="genera los documentos a partir de un fichero .toml")
-    p.add_argument("fichero", help="fichero .toml con los datos del encuentro")
+                       help="genera los documentos a partir de un fichero .rcap")
+    p.add_argument("fichero", help="fichero .rcap con los datos del encuentro")
     p.set_defaults(func=cmd_generar)
 
     p = sub.add_parser("documentos", help="lista los documentos disponibles")

@@ -11,8 +11,8 @@ documentación— está en **castellano**; mantenlo así.
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -e ".[escritorio,dev]"
 QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (también GUI)
-.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.toml -s /tmp/salida
-.venv/bin/autorizaciones-escritorio [fichero.toml]                     # aplicación de escritorio
+.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.rcap -s /tmp/salida
+.venv/bin/autorizaciones-escritorio [fichero.rcap]                     # aplicación de escritorio
 .venv/bin/pyinstaller --noconfirm empaquetado/autorizaciones.spec      # ejecutable
 ```
 
@@ -31,6 +31,10 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (tam
   de…»).
 - Encuentro con un solo alojamiento → `[lugar]`; itinerante → `[[etapas]]` (una por noche).
   Nunca ambos. Los TOML antiguos con `[lugar]` deben seguir funcionando.
+- Los ficheros de encuentro son TOML con extensión **`.rcap`** («Renovación Carismática
+  Autorización Paterna»; `modelo.EXTENSION`). Los `.toml` antiguos se siguen abriendo.
+- Textos de *Ayuda rápida* y *Acerca de*: Markdown en `textos/` (`{version}` se sustituye);
+  los escribe/edita el usuario a mano, no los reescribas.
 
 ## Guía de estilo de la RCCE (comunicado 009-26, dic. 2026)
 
@@ -72,7 +76,7 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python -m pytest tests          # tests (tam
   y en Linux/macOS cada carpeta debe existir en disco; por eso el `.spec` lo recoge con
   `module_collection_mode={"docx": "py"}`. No lo quites. Ante cualquier cambio de
   empaquetado, prueba el ejecutable con `dist/…/autorizaciones generar
-  encuentros/ejemplo-peregrinacion.toml -s /tmp/x` (el flujo de CI hace lo mismo en los
+  encuentros/ejemplo-peregrinacion.rcap -s /tmp/x` (el flujo de CI hace lo mismo en los
   tres sistemas): simular `sys.frozen` en desarrollo no detecta estos fallos.
 - **Icono**: la fuente es `logos/icono.svg`; `.png`, `.ico` e `.icns` se generan con
   `empaquetado/icono.py` (no los edites a mano).

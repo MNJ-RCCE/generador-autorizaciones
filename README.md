@@ -24,7 +24,7 @@ Requiere Python 3.11 o posterior. La consola solo necesita `python-docx`.
 
 ```bash
 .venv/bin/autorizaciones-escritorio                     # o: python -m autorizaciones.escritorio
-.venv/bin/autorizaciones-escritorio encuentros/ejemplo-enj26.toml
+.venv/bin/autorizaciones-escritorio encuentros/ejemplo-enj26.rcap
 ```
 
 - Formulario con calendario para las fechas y, para encuentros itinerantes, una tabla con
@@ -32,8 +32,10 @@ Requiere Python 3.11 o posterior. La consola solo necesita `python-docx`.
   copia el alojamiento de la fila de encima).
 - La **vista previa** muestra el título, las fechas tal y como saldrán en los documentos y
   lo que falta por completar; el botón *Generar* se activa cuando todo es correcto.
-- *Archivo → Guardar* escribe el mismo `.toml` que usa la consola: los ficheros sirven
-  para las dos.
+- *Archivo → Guardar* escribe el mismo `.rcap` que usa la consola: los ficheros sirven
+  para las dos. Para abrir uno, también se puede **arrastrar** a la ventana.
+- *Ayuda → Ayuda rápida* (F1) resume el uso; el texto de *Acerca de* está en
+  `textos/acerca_de.md`.
 - En el ejecutable empaquetado, los encuentros y los documentos se guardan por defecto en
   `Documentos/Autorizaciones/`.
 
@@ -63,7 +65,7 @@ con el lanzador en el menú de aplicaciones y el comando `autorizaciones`:
 | Arch, Manjaro, EndeavourOS | `sudo pacman -U autorizaciones-0.1.0-1-x86_64.pkg.tar.zst`    |
 
 El mismo comando también genera sin abrir la ventana, como la versión de consola:
-`autorizaciones generar mi-encuentro.toml` (los documentos van a `./salida/`).
+`autorizaciones generar mi-encuentro.rcap` (los documentos van a `./salida/`).
 
 Se compilan en Ubuntu 22.04 y funcionan en esa versión y posteriores (Debian 12+,
 Fedora, RHEL 10, Arch…), solo en x86_64. Para crearlos en local hace falta
@@ -109,10 +111,10 @@ Se decidió no firmarlos porque todas las opciones tienen coste. Por si se retom
 .venv/bin/autorizaciones nuevo
 
 # Generar a partir de un encuentro ya guardado
-.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.toml
+.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.rcap
 
 # Solo algunos documentos y en otra carpeta
-.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.toml -d paterna ficha -s ~/Escritorio/ENJ
+.venv/bin/autorizaciones generar encuentros/ejemplo-enj26.rcap -d paterna ficha -s ~/Escritorio/ENJ
 
 # Lista de documentos disponibles
 .venv/bin/autorizaciones documentos
@@ -122,8 +124,10 @@ Por defecto los ficheros se escriben en `salida/<siglas>/`.
 
 ## Datos de cada encuentro
 
-Cada encuentro se describe en un fichero TOML; parte de
-[`encuentros/ejemplo-enj26.toml`](encuentros/ejemplo-enj26.toml).
+Cada encuentro se describe en un fichero `.rcap` («Renovación Carismática Autorización
+Paterna»), que por dentro es TOML (los `.toml` de versiones anteriores se siguen abriendo);
+parte de
+[`encuentros/ejemplo-enj26.rcap`](encuentros/ejemplo-enj26.rcap).
 
 | Campo                              | Dónde se usa                                                                                            |
 | ---------------------------------- | -------------------------------------------------------------------------------------------------------- |
@@ -142,7 +146,7 @@ Cada encuentro se describe en un fichero TOML; parte de
 
 Si se duerme en un sitio distinto cada noche, en lugar de `[lugar]` se pone un bloque
 `[[etapas]]` por noche; ver
-[`encuentros/ejemplo-peregrinacion.toml`](encuentros/ejemplo-peregrinacion.toml).
+[`encuentros/ejemplo-peregrinacion.rcap`](encuentros/ejemplo-peregrinacion.rcap).
 El asistente lo pregunta («¿Se duerme todas las noches en el mismo sitio?») y, al pedir
 cada noche, Intro repite el alojamiento de la anterior.
 

@@ -10,7 +10,7 @@ from autorizaciones.modelo import (
     RAIZ_PROYECTO, Encuentro, ErrorDatos, Lugar, Organizador, a_toml, cargar, guardar,
 )
 
-EJEMPLO = RAIZ_PROYECTO / "encuentros" / "ejemplo-enj26.toml"
+EJEMPLO = RAIZ_PROYECTO / "encuentros" / "ejemplo-enj26.rcap"
 
 
 # --- Fechas ---------------------------------------------------------------------
@@ -131,7 +131,7 @@ from datetime import timedelta  # noqa: E402
 from autorizaciones.documentos import autorizacion_paterna  # noqa: E402
 from autorizaciones.modelo import Etapa  # noqa: E402
 
-PEREGRINACION = RAIZ_PROYECTO / "encuentros" / "ejemplo-peregrinacion.toml"
+PEREGRINACION = RAIZ_PROYECTO / "encuentros" / "ejemplo-peregrinacion.rcap"
 
 
 def _peregrinacion(noches: int) -> Encuentro:

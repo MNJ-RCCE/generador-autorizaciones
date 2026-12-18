@@ -44,7 +44,7 @@ jobs:
         shell: pwsh
         run: |
           $p = Start-Process -Wait -PassThru -FilePath dist\Autorizaciones.exe `
-                 -ArgumentList 'generar', 'encuentros/ejemplo-peregrinacion.toml', '-s', 'prueba'
+                 -ArgumentList 'generar', 'encuentros/ejemplo-peregrinacion.rcap', '-s', 'prueba'
           if ($p.ExitCode -ne 0) { throw "El ejecutable terminó con código $($p.ExitCode)" }
           $n = (Get-ChildItem prueba -Filter *.docx).Count
           if ($n -ne 3) { throw "Se esperaban 3 documentos y hay $n" }
@@ -52,7 +52,7 @@ jobs:
       - name: Probar el ejecutable (macOS)
         if: runner.os == 'macOS'
         run: |
-          dist/Autorizaciones.app/Contents/MacOS/Autorizaciones generar encuentros/ejemplo-peregrinacion.toml -s prueba
+          dist/Autorizaciones.app/Contents/MacOS/Autorizaciones generar encuentros/ejemplo-peregrinacion.rcap -s prueba
           test "$(ls prueba/*.docx | wc -l)" -eq 3
 
       - name: Comprimir la app (macOS)
@@ -105,7 +105,7 @@ jobs:
 
       - name: Probar el ejecutable
         run: |
-          dist/autorizaciones/autorizaciones generar encuentros/ejemplo-peregrinacion.toml -s prueba
+          dist/autorizaciones/autorizaciones generar encuentros/ejemplo-peregrinacion.rcap -s prueba
           test "$(ls prueba/*.docx | wc -l)" -eq 3
 
       - name: Instalar nfpm

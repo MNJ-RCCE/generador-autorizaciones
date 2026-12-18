@@ -1,6 +1,7 @@
 """Datos de un encuentro: lo único que cambia de una edición a otra.
 
-Se guardan en un fichero TOML por encuentro (ver ``encuentros/ejemplo-enj26.toml``).
+Se guardan en un fichero por encuentro con extensión ``.rcap`` («Renovación Carismática
+Autorización Paterna»), en formato TOML (ver ``encuentros/ejemplo-enj26.rcap``).
 """
 
 from __future__ import annotations
@@ -27,6 +28,11 @@ DIRECCION_RCCE = "C/ Higinio Rodríguez, 59 local A, 28018 Madrid"
 
 LEYENDA_POR_DEFECTO = ["Ministerio Nacional de Jóvenes"]
 LOGO_SECUNDARIO_POR_DEFECTO = DIR_LOGOS / "logo-mnj.png"
+
+# Extensión de los ficheros de encuentro. Los .toml de versiones anteriores se siguen
+# abriendo (el contenido es el mismo).
+EXTENSION = ".rcap"
+EXTENSIONES_ADMITIDAS = (EXTENSION, ".toml")
 
 _UN_DIA = timedelta(days=1)
 
