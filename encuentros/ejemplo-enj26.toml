@@ -1,0 +1,25 @@
+# Datos del encuentro para generar las autorizaciones.
+# Copia este fichero para cada encuentro y cambia los valores.
+
+[encuentro]
+nombre = "Encuentro Nacional de Jóvenes"
+siglas = "ENJ'26"                  # opcional; aparece en el título y en el nombre de los ficheros
+articulo = "el"                    # «el» Encuentro / «la» Pascua
+fecha_inicio = 2026-12-04          # AAAA-MM-DD
+fecha_fin = 2026-12-08
+correo = "inscripciones@rccejovenes.es"   # contacto (p. ej. para no autorizar el uso de la imagen)
+
+[lugar]
+nombre = "Seminario de Rozas"
+direccion = "Carretera 501, km 69.5 (28649)"
+localidad = "Rozas de Puerto Real"
+provincia = "Madrid"
+
+[organizador]
+# Leyenda bajo el logo de la RCCE. Para un grupo de oración, añade la diócesis:
+#   leyenda = ["Grupo de Oración «Jesús, te quiero»", "Diócesis de Barcelona"]
+leyenda = "Ministerio Nacional de Jóvenes"
+logo = "logos/logo-mnj.png"        # distintivo secundario (arriba a la derecha); "" = ninguno
+
+[ficha_medica]
+pregunta_natacion = false          # true para campamentos con piscina o actividades acuáticas

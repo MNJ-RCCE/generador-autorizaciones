@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autorizaciones"
+version = "0.1.0"
+description = "Genera las autorizaciones y la ficha médica de los encuentros (RCCE) en .docx"
+requires-python = ">=3.11"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE"]
+authors = [{ name = "Ministerio Nacional de Jóvenes – RCCE" }]
+dependencies = ["python-docx>=1.1"]
+
+[project.urls]
+Repositorio = "https://github.com/MNJ-RCCE/generador-autorizaciones"
+
+[project.optional-dependencies]
+escritorio = ["PySide6>=6.6"]
+dev = ["pytest", "pyinstaller>=6", "pillow"]
+
+[project.scripts]
+autorizaciones = "autorizaciones.cli:main"
+
+[project.gui-scripts]
+autorizaciones-escritorio = "autorizaciones.escritorio:main"
+
+[tool.setuptools.packages.find]
+include = ["autorizaciones*"]

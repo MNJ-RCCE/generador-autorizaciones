@@ -1,0 +1,46 @@
+# Ejemplo de encuentro itinerante: un alojamiento distinto cada noche.
+# En lugar de [lugar], se pone un bloque [[etapas]] por noche.
+# Si el itinerario no cabe en la autorización paterna, va en un anexo (página 2).
+
+[encuentro]
+nombre = "Peregrinación Joven a Santiago"
+siglas = "PJS'27"
+articulo = "la"
+fecha_inicio = 2027-08-01
+fecha_fin = 2027-08-05
+correo = "inscripciones@rccejovenes.es"
+
+[[etapas]]
+noche = 2027-08-01
+nombre = "Albergue Parroquial de Sarria"
+direccion = "C/ Mayor, 10 (27600)"
+localidad = "Sarria"
+provincia = "Lugo"
+
+[[etapas]]
+noche = 2027-08-02
+nombre = "Polideportivo Municipal"
+direccion = "Av. de Sarria, s/n (27170)"
+localidad = "Portomarín"
+provincia = "Lugo"
+
+[[etapas]]
+noche = 2027-08-03
+nombre = "Seminario Menor de la Asunción"
+direccion = "Avda. de Quiroga Palacios, 2 (15703)"
+localidad = "Santiago de Compostela"
+provincia = "A Coruña"
+
+[[etapas]]
+noche = 2027-08-04
+nombre = "Seminario Menor de la Asunción"
+direccion = "Avda. de Quiroga Palacios, 2 (15703)"
+localidad = "Santiago de Compostela"
+provincia = "A Coruña"
+
+[organizador]
+leyenda = "Ministerio Nacional de Jóvenes"
+logo = "logos/logo-mnj.png"
+
+[ficha_medica]
+pregunta_natacion = false

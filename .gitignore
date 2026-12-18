@@ -1,0 +1,44 @@
+# --- Python ---------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# --- Compilación (PyInstaller) -------------------------------------------------------
+# Ojo: empaquetado/autorizaciones.spec SÍ se versiona.
+build/
+dist/
+
+# --- Documentos generados ---------------------------------------------------------------
+salida/
+# Ficheros de bloqueo de Word y LibreOffice al tener un documento abierto
+~$*
+.~lock.*#
+
+# --- Editores e IDE ---------------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+
+# Herramientas de VS Code que crean ficheros dentro del repositorio
+.github/modernize/
+
+# --- Claude Code: ajustes personales (CLAUDE.md sí se versiona) ------------------------
+.claude/settings.local.json
+
+# --- Sistema operativo ---------------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+Ejemplos/

@@ -1,0 +1,51 @@
+# Compila la aplicación de escritorio para Windows y macOS.
+# Se lanza a mano (pestaña Actions → «Compilar ejecutables» → Run workflow) o al
+# publicar una etiqueta vX.Y.Z. Los ejecutables quedan como «artifacts» del run.
+name: Compilar ejecutables
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+jobs:
+  compilar:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            nombre: Autorizaciones-Windows
+          - os: macos-latest          # Apple Silicon (M1 y posteriores)
+            nombre: Autorizaciones-macOS
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependencias
+        run: python -m pip install ".[escritorio,dev]"
+
+      - name: Tests
+        run: python -m pytest tests
+        env:
+          QT_QPA_PLATFORM: offscreen
+
+      - name: Compilar
+        run: pyinstaller --noconfirm empaquetado/autorizaciones.spec
+
+      - name: Comprimir la app (macOS)
+        if: runner.os == 'macOS'
+        run: ditto -c -k --keepParent dist/Autorizaciones.app dist/Autorizaciones-macOS.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.nombre }}
+          path: |
+            dist/Autorizaciones.exe
+            dist/Autorizaciones-macOS.zip
+          if-no-files-found: error

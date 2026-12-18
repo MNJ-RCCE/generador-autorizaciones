@@ -1,0 +1,22 @@
+# Datos del encuentro para generar las autorizaciones.
+
+[encuentro]
+nombre = "Encuentro de Jóvenes de Zona Pastoral Norte"
+siglas = "EJ ZN 2027"
+articulo = "el"  # «el» o «la»
+fecha_inicio = 2027-01-22
+fecha_fin = 2027-01-24
+correo = "zonanorte@rccejovenes.es"
+
+[lugar]
+nombre = "Casa de Espiritualidad, Misioneros del Verbo Divino"
+direccion = "Ctra. Valoria la Buena, Km.2  / 34210"
+localidad = "Dueñas"
+provincia = "Palencia"
+
+[organizador]
+leyenda = "Ministerio Nacional de Jóvenes"
+logo = "logos/logo-mnj.png"  # vacío = sin logo secundario
+
+[ficha_medica]
+pregunta_natacion = false
