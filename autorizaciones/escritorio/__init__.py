@@ -16,7 +16,7 @@ from PySide6.QtCore import QLibraryInfo, QLocale, QTranslator
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import QApplication
 
-from ..modelo import DIR_LOGOS
+from ..modelo import ICONO_APLICACION
 
 ORDENES_CONSOLA = {"generar", "documentos", "nuevo"}
 
@@ -49,7 +49,7 @@ def main(argv: list[str] | None = None) -> int:
     app = QApplication(argv)
     app.setApplicationName("Autorizaciones")
     app.setOrganizationName("MNJ-RCCE")
-    app.setWindowIcon(QIcon(str(DIR_LOGOS / "icono.png")))
+    app.setWindowIcon(QIcon(str(ICONO_APLICACION)))
     app.setStyle("Fusion")
 
     # Calendario, diálogos y botones estándar en castellano.

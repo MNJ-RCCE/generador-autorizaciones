@@ -67,7 +67,7 @@ def depurar_linux(binarios, datos):
     return conservadas, [d for d in datos if enlace_valido(d)]
 
 logos = raiz / "logos"
-datos = [(str(logos / f), "logos") for f in ("rcce.png", "logo-mnj.png", "icono.png")]
+datos = [(str(logos / f), "logos") for f in ("rcce.png", "logo-mnj.png", "logo-mnn.png", "icono.png")]
 datos += [(str(f), "textos") for f in (raiz / "textos").glob("*.md")]
 # Icono incrustado en el ejecutable, en el formato nativo de cada sistema (se generan
 # desde logos/icono.svg con empaquetado/icono.py).

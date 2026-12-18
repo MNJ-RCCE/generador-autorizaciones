@@ -28,6 +28,13 @@ DIRECCION_RCCE = "C/ Higinio Rodríguez, 59 local A, 28018 Madrid"
 
 LEYENDA_POR_DEFECTO = ["Ministerio Nacional de Jóvenes"]
 LOGO_SECUNDARIO_POR_DEFECTO = DIR_LOGOS / "logo-mnj.png"
+ICONO_APLICACION = DIR_LOGOS / "icono.png"
+
+# Organizadores habituales: leyenda y distintivo secundario (accesos rápidos de la GUI).
+ORGANIZADORES = {
+    "MNJ": ("Ministerio Nacional de Jóvenes", LOGO_SECUNDARIO_POR_DEFECTO),
+    "MNN": ("Ministerio Nacional de Niños", DIR_LOGOS / "logo-mnn.png"),
+}
 
 # Extensión de los ficheros de encuentro. Los .toml de versiones anteriores se siguen
 # abriendo (el contenido es el mismo).

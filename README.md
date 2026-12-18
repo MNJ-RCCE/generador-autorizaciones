@@ -168,8 +168,9 @@ autorizaciones/
   cli.py             interfaz de consola
   escritorio/        aplicación de escritorio (PySide6): ventana e itinerario
 empaquetado/         especificación de PyInstaller y lanzador
-logos/               rcce.svg (original), rcce.png (generado), logo-mnj.png,
+logos/               rcce.svg (original), rcce.png (generado), logo-mnj.png, logo-mnn.png,
                      icono.svg (icono de la aplicación) e icono.png/.ico/.icns (generados)
+docs/                propuesta de integración con la web rccejovenes.es
 encuentros/          ficheros TOML de cada encuentro
 tests/
 ```

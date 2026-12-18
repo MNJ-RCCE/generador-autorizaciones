@@ -18,8 +18,9 @@ from PySide6.QtWidgets import (
 from .. import __version__
 from ..documentos import DOCUMENTOS, generar
 from ..modelo import (
-    EMPAQUETADO, EXTENSION, EXTENSIONES_ADMITIDAS, LEYENDA_POR_DEFECTO, LOGO_RCCE,
-    LOGO_SECUNDARIO_POR_DEFECTO, RAIZ_PROYECTO, RAIZ_RECURSOS, Encuentro, ErrorDatos, Lugar, Organizador, cargar, guardar,
+    EMPAQUETADO, EXTENSION, EXTENSIONES_ADMITIDAS, ICONO_APLICACION, LEYENDA_POR_DEFECTO,
+    LOGO_SECUNDARIO_POR_DEFECTO, ORGANIZADORES, RAIZ_PROYECTO, RAIZ_RECURSOS, Encuentro,
+    ErrorDatos, Lugar, Organizador, cargar, guardar,
 )
 from .itinerario import TablaItinerario
 
@@ -171,8 +172,8 @@ class VentanaPrincipal(QMainWindow):
         fila = QHBoxLayout(banner)
         fila.setContentsMargins(16, 10, 16, 10)
         logo = QLabel()
-        logo.setPixmap(QPixmap(str(LOGO_RCCE)).scaledToHeight(
-            52, Qt.TransformationMode.SmoothTransformation))
+        logo.setPixmap(QPixmap(str(ICONO_APLICACION)).scaledToHeight(
+            56, Qt.TransformationMode.SmoothTransformation))
         fila.addWidget(logo)
         fila.addSpacing(18)
         textos = QVBoxLayout()
@@ -282,6 +283,14 @@ class VentanaPrincipal(QMainWindow):
     def _grupo_organizador(self) -> QGroupBox:
         grupo = QGroupBox("Organizador (cabecera de los documentos)")
         form = QFormLayout(grupo)
+        accesos = QHBoxLayout()
+        for siglas, (nombre, _logo) in ORGANIZADORES.items():
+            boton = QPushButton(siglas)
+            boton.setToolTip(f"{nombre}: leyenda y logo")
+            boton.clicked.connect(lambda _=False, s=siglas: self.poner_organizador(s))
+            accesos.addWidget(boton)
+        accesos.addStretch()
+        form.addRow("Accesos rápidos:", accesos)
         self.leyenda = self._linea(LEYENDA_POR_DEFECTO[0])
         self.leyenda.setToolTip("Aparece en azul bajo el logo de la RCCE y en el pie de página")
         form.addRow("Leyenda:", self.leyenda)
@@ -295,7 +304,6 @@ class VentanaPrincipal(QMainWindow):
         self.vista_logo.setStyleSheet("background: white; border: 1px solid #d8dee4;")
         fila.addWidget(self.vista_logo)
         for texto, accion in (("Elegir…", self._elegir_logo),
-                              ("MNJ", lambda: self._poner_logo(LOGO_SECUNDARIO_POR_DEFECTO)),
                               ("Sin logo", lambda: self._poner_logo(None))):
             boton = QPushButton(texto)
             boton.clicked.connect(lambda _=False, f=accion: f())
@@ -441,6 +449,13 @@ class VentanaPrincipal(QMainWindow):
         if marcado:
             self.pila_alojamiento.setCurrentIndex(id_boton)
             self._cambio()
+
+    def poner_organizador(self, siglas: str) -> None:
+        """Acceso rápido: leyenda y logo de un organizador habitual (MNJ, MNN…)."""
+        nombre, logo = ORGANIZADORES[siglas]
+        self.leyenda.setText(nombre)
+        self.diocesis.clear()
+        self._poner_logo(logo)
 
     def _poner_logo(self, ruta: Path | None) -> None:
         self.logo_secundario = ruta

@@ -127,3 +127,14 @@ def test_textos_de_ayuda():
     from autorizaciones.escritorio.ventana import _texto
     assert __version__ in _texto("acerca_de.md")
     assert ".rcap" in _texto("ayuda.md")
+
+
+@pytest.mark.parametrize("siglas", ["MNJ", "MNN"])
+def test_accesos_rapidos_de_organizador(ventana, siglas):
+    from autorizaciones.modelo import ORGANIZADORES
+    nombre, logo = ORGANIZADORES[siglas]
+    ventana.diocesis.setText("Diócesis de Burgos")
+    ventana.poner_organizador(siglas)
+    organizador = ventana.leer_encuentro().organizador
+    assert organizador.leyenda == [nombre]
+    assert organizador.logo == logo and logo.exists()
